@@ -1,0 +1,9 @@
+node_modules
+build
+.git
+.github
+k8s
+kind-config.yaml
+Dockerfile
+.dockerignore
+npm-debug.log

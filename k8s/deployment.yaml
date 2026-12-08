@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: slack-clone
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: slack-clone
+  template:
+    metadata:
+      labels:
+        app: slack-clone
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/oguzgul06/react-redux-slack-clone:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+      # Package private kalırsa aşağıyı aç (secret'ı önceden oluşturmalısın):
+      # imagePullSecrets:
+      #   - name: ghcr-secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: slack-clone
+spec:
+  type: NodePort
+  selector:
+    app: slack-clone
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30080
