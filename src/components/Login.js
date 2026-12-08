@@ -6,7 +6,7 @@ import { useStateValue } from "../redux/StateProvider";
 import { actionTypes } from "../redux/reducer";
 
 function Login() {
-  const [state, dispatch] = useStateValue();
+  const [, dispatch] = useStateValue();
 
   const signIn = () => {
     auth
