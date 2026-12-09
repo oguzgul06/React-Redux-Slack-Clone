@@ -60,3 +60,23 @@ jobs:
           # Firebase değerlerini env'den okuyorsan, repo Secrets'a ekleyip aç:
           # build-args: |
           #   REACT_APP_FIREBASE_API_KEY=${{ secrets.REACT_APP_FIREBASE_API_KEY }}
+
+  update-manifest:
+    needs: docker
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update image tag in k8s manifest
+        run: |
+          SHORT=sha-$(echo "$GITHUB_SHA" | cut -c1-7)
+          sed -i "s|image: ghcr.io/oguzgul06/react-redux-slack-clone:.*|image: ghcr.io/oguzgul06/react-redux-slack-clone:${SHORT}|" k8s/deployment.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add k8s/deployment.yaml
+          git diff --cached --quiet || git commit -m "ci: deploy ${SHORT} [skip ci]"
+          git pull --rebase origin master
+          git push origin master
