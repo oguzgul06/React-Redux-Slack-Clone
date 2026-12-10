@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: slack-clone
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: slack.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: slack-clone
+                port:
+                  number: 80
