@@ -12,7 +12,6 @@ function App() {
 
   return (
     <div className="app">
-      <body>DOCKER k8s</body>
       <Router>
         {!user ? (
           <Login />
