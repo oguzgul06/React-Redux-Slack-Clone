@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: ghcr.io/oguzgul06/react-redux-slack-clone:sha-677e9c0
+          image: ghcr.io/oguzgul06/react-redux-slack-clone:sha-61721b0
           imagePullPolicy: Always
           ports:
             - containerPort: 80
